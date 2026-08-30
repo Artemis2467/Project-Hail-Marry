@@ -1,10 +1,10 @@
 import pygame
-import sys
 
 from script.utils import load_image, load_images, Animation
 from script.entities import PhysicsEntity, Player
 from script.tilemap import Tilemap
 from script.clouds import Clouds
+import asyncio
 
 class Game:
     def __init__(self):
@@ -48,7 +48,7 @@ class Game:
 
         self.scroll = [0, 0]
 
-    def run(self):
+    async def run(self):
         while True:
             self.display.blit(self.assets['background'], (0, 0))
 
@@ -66,7 +66,7 @@ class Game:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     pygame.quit()
-                    sys.exit()
+                    return
 
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_UP:
@@ -85,5 +85,6 @@ class Game:
             self.screen.blit(pygame.transform.scale(self.display, self.screen.get_size()), (0, 0))
             pygame.display.update()
             self.clock.tick(60)
+            await asyncio.sleep(0)
 
-Game().run()
+asyncio.run(Game().run())
